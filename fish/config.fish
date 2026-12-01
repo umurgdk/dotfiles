@@ -2,7 +2,7 @@ if status is-interactive
     # Commands to run in interactive sessions can go here
 end
 
-set eza_comm --icons=always --group-directories-first
+set eza_comm --icons=always --group-directories-first --color=never
 set eza_short --no-user --no-time --no-permissions
 
 alias l="eza -1 $eza_comm"
@@ -16,7 +16,7 @@ alias ltx="eza -lT $eza_comm"
 
 alias less="nvim -R -c 'nnoremap q :q!<CR>' -"
 alias grep="rg"
-alias cat="bat"
+alias cat="bat --color=never"
 alias http="xh"
 alias https="xhs"
 

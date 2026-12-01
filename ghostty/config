@@ -4,6 +4,11 @@ font-family = "JetBrainsMono Nerd Font"
 font-thicken = true
 font-size = 12
 
+window-inherit-working-directory = true
+tab-inherit-working-directory = true
+split-inherit-working-directory = true
+shell-integration = fish
+
 # window-decoration = none
 macos-option-as-alt = left
 # command = shell:"fish -c zellij"

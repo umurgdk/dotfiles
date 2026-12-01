@@ -18,6 +18,9 @@ vim.pack.add({
     "gh:nvim-tree/nvim-tree.lua",
     "gh:nvim-treesitter/nvim-treesitter",
 
+    -- LSP
+    -- "gh:neovim/nvim-lspconfig",
+
     -- DAP
     "gh:mfussenegger/nvim-dap",
     "gh:rcarriga/nvim-dap-ui",
@@ -29,6 +32,42 @@ require('keybind')
 require('autocmds')
 
 require('catppuccin').setup({})
+-- require('lspconfig').setup({})
+lsp_default_caps = vim.tbl_extend('force', vim.lsp.protocol.make_client_capabilities(), {
+    completionProvider = false
+})
+
+vim.lsp.config('zls', {
+    cmd = {"zls"},
+    filetypes = {"zig", "zon"},
+    capabilities = lsp_default_caps
+})
+vim.lsp.enable("zls")
+vim.lsp.config('ols', {
+    cmd = {"ols"},
+    filetypes = {'odin'},
+    capabilities = lsp_default_caps
+})
+vim.lsp.enable('ols')
+
+vim.api.nvim_create_autocmd("LspAttach", {
+    group = vim.api.nvim_create_augroup("my.lsp.format", {}),
+    callback = function(ev)
+        local client = vim.lsp.get_client_by_id(ev.data.client_id)
+        if not client then return end
+
+		if client:supports_method("textDocument/formatting") then
+			vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
+			vim.api.nvim_create_autocmd("BufWritePre", {
+				group = augroup,
+				buffer = bufnr,
+				callback = function()
+					vim.lsp.buf.format()
+				end,
+			})
+		end
+    end
+})
 
 require('telescope').setup({
     defaults = {
