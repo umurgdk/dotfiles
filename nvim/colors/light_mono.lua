@@ -11,6 +11,7 @@ local C = {
     txt_tertiary         = "#777777",
     txt_selection_bg     = "#f3f3b4",
     txt_selection_fg     = "#000000",
+    border               = "#1f1a18",
     search_current_bg    = "#efdfa4",
     divider              = "#eaeaea",
     float_border         = "#aaaaaa",
@@ -253,15 +254,16 @@ hl("TelescopePromptTitle", { fg = C.accent_fg, bold = true })
 hl("TelescopePreviewTitle", { fg = C.accent_fg, bold = true })
 
 -- Mini.nvim
-hl("MiniStatuslineNormal", { fg = C.txt_secondary, bg = C.statusline_active_bg })
+hl("MiniStatuslineNormal",  { fg = C.accent_fg, bg = C.bg02 })
 hl("MiniStatuslineInactive", { fg = C.txt_tertiary, bg = C.bg02 })
 hl("MiniStatuslineFilename", { fg = C.txt_secondary, bg = C.bg03 })
 hl("MiniStatuslineFileinfo", { fg = C.txt_tertiary, bg = C.bg03 })
-hl("MiniFilesNormal", { fg = C.txt_secondary, bg = C.bg01 })
-hl("MiniFilesBorder", { fg = C.bg01, bg = C.bg01 })
-hl("MiniFilesTitle", { fg = C.accent_fg, bg = C.bg01, bold = true })
-hl("MiniFilesCursorLine", { bg = C.bg02 })
-hl("MiniIndentscopeSymbol", { fg = C.txt_tertiary })
+hl("MiniFilesNormal",        { fg = C.txt_secondary, bg = C.bg01 })
+hl("MiniFilesBorder",        { fg = C.txt_selection_bg })
+hl("MiniFilesTitle",         { fg = C.accent_fg, bg = C.bg01, bold = true })
+hl("MiniFilesCursorLine",    { fg = C.txt_selection_fg, bg = C.txt_selection_bg })
+hl("MiniIndentscopeSymbol",  { fg = C.txt_tertiary })
+hl("MiniClueBorder",         { fg = C.txt_selection_bg })
 
 -- NvimTree
 hl("NvimTreeNormal", { fg = C.txt_secondary, bg = C.bg01 })
