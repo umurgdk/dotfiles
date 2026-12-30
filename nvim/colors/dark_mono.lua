@@ -1,19 +1,20 @@
 vim.cmd.highlight("clear")
 vim.g.colors_name = "dark_mono"
 
-local C = {
-  bg01            = "#0a0a0a",
-  bg02            = "#0f0f0f",
-  bg03            = "#181818",
-  txt_highlight   = "#eeeeee",
-  txt_primary     = "#c0c0c0",
-  txt_secondary   = "#999999",
-  txt_tertiary    = "#777777",
+local C            = {
+  bg01             = "#0a0a0a",
+  bg02             = "#0f0f0f",
+  bg03             = "#181818",
+  txt_highlight    = "#eeeeee",
+  txt_primary      = "#c0c0c0",
+  txt_secondary    = "#999999",
+  txt_tertiary     = "#777777",
   txt_selection_bg = "#1f1a18",
   txt_selection_fg = "#aa9966",
-  accent_bg       = "#aa9966",
-  accent_fg       = "#aa9966",
-  cursor_primary  = "#aa9966",
+  border           = "#1f1a18",
+  accent_bg        = "#aa9966",
+  accent_fg        = "#aa9966",
+  cursor_primary   = "#aa9966",
   cursor_secondary = "#665522",
 }
 
@@ -25,11 +26,12 @@ end
 hl("Normal",        { fg = C.txt_primary, bg = C.bg01 })
 hl("NormalNC",      { fg = C.txt_secondary, bg = C.bg01 })
 hl("NormalFloat",   { fg = C.txt_secondary, bg = C.bg02 })
-hl("FloatBorder",   { fg = C.bg02, bg = C.bg02 })
+hl("FloatBorder",   { fg = C.txt_selection_bg, bg = C.bg02 })
 hl("FloatTitle",    { fg = C.accent_fg, bg = C.bg02 })
 hl("Cursor",        { bg = C.cursor_secondary, fg = "#000000" })
 hl("CursorLine",    { bg = C.bg02 })
 hl("CursorLineNr",  { fg = C.txt_primary, bg = C.bg02, bold = true })
+hl("EndOfBuffer",   { fg = C.border })
 hl("MatchParen",    { fg = C.txt_highlight, underline = true })
 hl("Visual",        { bg = C.txt_selection_bg, fg = C.txt_selection_fg })
 hl("VisualNOS",     { bg = C.txt_selection_bg, fg = C.txt_selection_fg })
@@ -42,12 +44,13 @@ hl("StatusLineNC",  { fg = C.txt_tertiary, bg = C.bg02 })
 hl("TabLine",       { fg = C.txt_tertiary, bg = C.bg01 })
 hl("TabLineFill",   { bg = C.bg01 })
 hl("TabLineSel",    { fg = C.txt_secondary, bg = C.bg01 })
-hl("WinSeparator",  { fg = C.txt_tertiary })
+hl("WinSeparator",  { fg = C.border })
 hl("WildMenu",      { fg = C.bg01, bg = C.accent_bg })
-hl("Pmenu",         { fg = C.txt_secondary, bg = C.bg02 })
+hl("Pmenu",         { fg = C.txt_secondary })
 hl("PmenuSel",      { fg = C.txt_selection_fg, bg = C.txt_selection_bg })
 hl("PmenuSbar",     { bg = C.bg03 })
-hl("PmenuThumb",    { bg = C.txt_tertiary })
+hl("PmenuThumb",    { bg = C.txt_selection_bg })
+hl("PmenuBorder",   { fg = C.txt_selection_bg })
 hl("Question",      { fg = C.accent_fg })
 hl("MoreMsg",       { fg = C.txt_primary })
 hl("WarningMsg",    { fg = C.accent_fg })
@@ -228,8 +231,6 @@ local ts = {
   ["@diff.minus"]           = "DiffDelete",
   ["@diff.delta"]           = "DiffChange",
   ["@error"]                = "DiagnosticError",
-  ["@spell"]                = "SpellBad",
-  ["@nospell"]              = "Normal",
 }
 for group, target in pairs(ts) do
   vim.api.nvim_set_hl(0, group, { link = target })
@@ -255,10 +256,12 @@ hl("MiniStatuslineInactive", { fg = C.txt_tertiary, bg = C.bg02 })
 hl("MiniStatuslineFilename", { fg = C.txt_secondary, bg = C.bg03 })
 hl("MiniStatuslineFileinfo", { fg = C.txt_tertiary, bg = C.bg03 })
 hl("MiniFilesNormal",        { fg = C.txt_secondary, bg = C.bg01 })
-hl("MiniFilesBorder",        { fg = C.bg01, bg = C.bg01 })
+hl("MiniFilesBorder",        { fg = C.txt_selection_bg })
 hl("MiniFilesTitle",         { fg = C.accent_fg, bg = C.bg01, bold = true })
-hl("MiniFilesCursorLine",    { bg = C.bg02 })
+hl("MiniFilesCursorLine",    { fg = C.txt_selection_fg, bg = C.txt_selection_bg })
 hl("MiniIndentscopeSymbol",  { fg = C.txt_tertiary })
+hl("MiniClueBorder",         { fg = C.txt_selection_bg })
+
 
 -- NvimTree
 hl("NvimTreeNormal",          { fg = C.txt_secondary, bg = C.bg01 })

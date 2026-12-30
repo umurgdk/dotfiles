@@ -1,11 +1,5 @@
 [core]
     pager = "nvim -R -c 'nnoremap q :q!<CR>' -"
-; [gpg]
-; 	format = ssh
-; [gpg "ssh"]
-; 	program = /opt/1Password/op-ssh-sign
-; [commit]
-; 	gpgsign = true
 [user]
 	name = Umur Gedik
 	email = umurgdk@gmail.com
@@ -32,9 +26,16 @@
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
+
+[user]
+  signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID9qV1XvFq1Uhi6v+Q7s6d50VnCfjGLA/VTvnoteF1c/
+
 [gpg]
-	format = ssh
+  format = ssh
+
 [gpg "ssh"]
-	program = /opt/1Password/op-ssh-sign
+  program = "/opt/1Password/op-ssh-sign"
+
 [commit]
-	gpgsign = true
+  gpgsign = true
+

@@ -58,6 +58,7 @@ fish_add_path $HOME/.local/bin
 fish_add_path $HOME/.zvm/bin
 fish_add_path $HOME/.zvm/self
 fish_add_path /data/devtools/compilers/slang-2026.14.1/bin
+fish_add_path $HOME/src/raddebugger/build
 
 # opencode
 fish_add_path /home/umurgdk/.opencode/bin

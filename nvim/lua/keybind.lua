@@ -76,7 +76,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         map_n("<leader>ds", "buffer symbols", tele.lsp_document_symbols, { buffer = ev.buf })
         map_n("<leader>ws", "workspace symbols", tele.lsp_workspace_symbols, { buffer = ev.buf })
 
-        map_i("<C-space>", "autocomplete", vim.lsp.completion.get, { buffer = ev.buf })
+        vim.bo[ev.buf].omnifunc = "v:lua.MiniCompletion.completefunc_lsp"
 
         map_n("gd", "goto definition", function()
             vim.lsp.buf.definition({ reuse_win = true })
@@ -87,7 +87,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
             vim.lsp.buf.definition({ reuse_win = true })
         end, { buffer = ev.buf })
 
-        map_n("K", "code hover", vim.lsp.buf.hover, { buffer = ev.buf })
+        map_n("K", "code hover", require("hover_float").show, { buffer = ev.buf })
         map_v("}", "select more", function()
             vim.lsp.buf.selection_range(1, 100)
         end, { buffer = ev.buf })

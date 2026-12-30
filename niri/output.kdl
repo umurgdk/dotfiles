@@ -1,12 +1,27 @@
-output "eDP-1" {
-    mode "1920x1200@60.003"
-    scale 1
-    transform "normal"
+// output "eDP-1" {
+//     mode "1920x1200@60.003"
+//     scale 1
+//     transform "normal"
+//     position x=0 y=0
+// }
+//
+// output "DP-3" {
+//     mode "2560x1600@60.006"
+//     scale 1
+//     position x=0 y=1200
+// }
+
+// ASUSTek 27"
+output "DP-2" {
     position x=0 y=0
+    mode "2560x1440@143.973"
+    focus-at-startup
+    // variable-refresh-rate
 }
 
-output "DP-3" {
-    mode "2560x1600@60.006"
-    scale 1
-    position x=0 y=1200
+// XP-Pen tablet
+output "HDMI-A-1" {
+    scale 1.6
+    position x=0 y=1440
 }
+

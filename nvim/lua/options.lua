@@ -8,6 +8,7 @@ vim.o.tabstop        = 4
 vim.o.shiftwidth     = 4
 
 vim.winborder        = "signle"
+vim.opt.winborder = "single"
 
 vim.o.termguicolors  = true
 vim.o.exrc           = true
@@ -37,3 +38,9 @@ vim.o.mousemodel     = "popup_setpos"
 vim.keymap.set({ "n", "v", "i" }, "<RightMouse>", "<Nop>")
 
 -- vim.cmd("set completeopt += noinsert,noselect,menu,menuone,fuzzy,popup,preinsert")
+vim.opt.completeopt = { "menu", "menuone", "noselect", "fuzzy"}
+vim.o.pumheight = 10;
+vim.o.pummaxwidth = 50
+vim.o.pumborder = 'bold'
+vim.o.winborder = 'bold'
+

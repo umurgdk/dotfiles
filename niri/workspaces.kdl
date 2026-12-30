@@ -1,0 +1,20 @@
+workspace "code" {
+    open-on-output "DP-2"
+}
+
+workspace "movie" {
+    open-on-output "DP-2"
+}
+
+workspace "music" {
+    open-on-output "HDMI-A-1"
+}
+
+window-rule {
+    match app-id="dev.diegovsky.Riff"
+    open-on-workspace "music"
+}
+
+workspace "config" {
+    open-on-output "HDMI-A-1"
+}

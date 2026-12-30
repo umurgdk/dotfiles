@@ -6,6 +6,8 @@ include "misc.kdl"
 include "animations.kdl"
 include "window-rules.kdl"
 include "key_binds.kdl"
+include "workspaces.kdl"
+include "launch.kdl"
 
 // Dark mode colors
 layout {

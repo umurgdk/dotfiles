@@ -4,22 +4,17 @@ vim.pack.add({
     "gh:MunifTanjim/nui.nvim",
     "gh:s1n7ax/nvim-window-picker",
     "gh:nvim-telescope/telescope.nvim",
-    "gh:Saghen/blink.cmp",
     "gh:MeanderingProgrammer/render-markdown.nvim",
+    "gh:pixelsandpointers/slang.nvim",
 
     "gh:nvim-orgmode/orgmode",
     "gh:tpope/vim-fugitive",
 
     -- mini.nvim
     "gh:nvim-mini/mini.nvim",
-    -- "gh:ms-jpq/coq_nvim",
 
     -- Treesitter
-    "gh:nvim-tree/nvim-tree.lua",
     "gh:nvim-treesitter/nvim-treesitter",
-
-    -- LSP
-    -- "gh:neovim/nvim-lspconfig",
 
     -- DAP
     "gh:mfussenegger/nvim-dap",
@@ -32,40 +27,122 @@ require('keybind')
 require('autocmds')
 
 require('catppuccin').setup({})
--- require('lspconfig').setup({})
-lsp_default_caps = vim.tbl_extend('force', vim.lsp.protocol.make_client_capabilities(), {
-    completionProvider = false
+require("slang").setup({
+    auto_format = false,
+    inlay_hints = false,
 })
+
+-- Keep floating Markdown documentation compact. Normal Markdown files retain
+-- render-markdown's full code labels and heading decorations.
+require('render-markdown').setup({
+    overrides = {
+        buftype = {
+            nofile = {
+                render_modes = true,
+                sign = { enabled = false },
+                code = { language = false, border = 'hide' },
+            },
+        },
+    },
+})
+
+require('mini.pairs').setup()
+require('mini.icons').setup({ style = "glyph" })
+require("mini.notify").setup()
+require('mini.align').setup()
+require('mini.cmdline').setup()
+require('mini.bracketed').setup()
+-- require('mini.snippets').setup()
+require('mini.completion').setup({
+  delay = { completion = 100, info = 100, signature = 50 },
+  window = {
+    info = { height = 25, width = 80, border = nil },
+    signature = { height = 25, width = 80, border = nil },
+  },
+
+  lsp_completion = {
+    source_func = 'omnifunc',
+    auto_setup = false,
+    process_items = nil,
+    snippet_insert = nil,
+  },
+
+  fallback_action = function() end,
+
+  mappings = {
+    force_twostep = '<C-Space>',
+    force_fallback = '<A-Space>',
+    scroll_down = '<C-f>',
+    scroll_up = '<C-b>',
+  },
+})
+MiniIcons.tweak_lsp_kind("replace")
+require('mini_info_fences').setup()
+vim.opt.completeitemalign = { "kind", "abbr", "menu" }
+
+require('signature_float').setup({
+    delay = 200,
+    width = 80,
+    height = 8,
+    border = 'single',
+})
+
+-- require('lspconfig').setup({})
+local def_client_caps = vim.lsp.protocol.make_client_capabilities()
+local mini_client_caps = MiniCompletion.get_lsp_capabilities()
+local lsp_caps = vim.tbl_extend("force", def_client_caps, mini_client_caps)
+vim.lsp.config("*", { capabilities = lsp_caps })
+
+local lsp_autoformat_disable_ft = {
+    slang = true,
+}
 
 vim.lsp.config('zls', {
     cmd = {"zls"},
     filetypes = {"zig", "zon"},
-    capabilities = lsp_default_caps
 })
 vim.lsp.enable("zls")
 vim.lsp.config('ols', {
     cmd = {"ols"},
     filetypes = {'odin'},
-    capabilities = lsp_default_caps
 })
 vim.lsp.enable('ols')
 
+vim.lsp.config('slangd', {
+    cmd = {"slangd"},
+    filetypes = {"slang"},
+})
+
+local format_group = vim.api.nvim_create_augroup("UserLspFormatOnSave", { clear = false })
 vim.api.nvim_create_autocmd("LspAttach", {
-    group = vim.api.nvim_create_augroup("my.lsp.format", {}),
+    group = vim.api.nvim_create_augroup("UserLspAttachFormat", {}),
     callback = function(ev)
         local client = vim.lsp.get_client_by_id(ev.data.client_id)
         if not client then return end
 
-		if client:supports_method("textDocument/formatting") then
-			vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
-			vim.api.nvim_create_autocmd("BufWritePre", {
-				group = augroup,
-				buffer = bufnr,
-				callback = function()
-					vim.lsp.buf.format()
-				end,
-			})
+        local ft = vim.bo[ev.buf].filetype
+        if lsp_autoformat_disable_ft[ft] then
+            return
+        end
+
+		if not client:supports_method("textDocument/formatting") then
+            return
 		end
+
+        vim.api.nvim_clear_autocmds({ group = format_group, buffer = ev.buf })
+        vim.api.nvim_create_autocmd("BufWritePre", {
+            group = format_group,
+            buffer = ev.buf,
+            callback = function()
+                vim.lsp.buf.format({
+                    bufnr = ev.buf,
+                    id = client.id,
+                    filter = function(c)
+                        return not lsp_autoformat_disable_ft[c.name]
+                    end,
+                })
+            end,
+        })
     end
 })
 
@@ -103,26 +180,19 @@ require('telescope').setup({
     },
 })
 
-require('mini.pairs').setup()
-require('mini.icons').setup({ style = "glyph" })
-require("mini.notify").setup({})
-require('mini.align').setup()
-require('mini.bracketed').setup({})
-
-
-local ms = require("mini.snippets")
-ms.setup()
-
-vim.keymap.set("i", "<C-h>", function()
-    if ms.session.get() ~= nil then
-        ms.session.jump("prev")
-    end
-end, { desc = "snippet or nop" })
-vim.keymap.set("i", "<C-l>", function()
-    if ms.session.get() ~= nil then
-        ms.session.jump("next")
-    end
-end, { desc = "snippet or nop" })
+-- local ms = require("mini.snippets")
+-- ms.setup()
+--
+-- vim.keymap.set("i", "<C-h>", function()
+--     if ms.session.get() ~= nil then
+--         ms.session.jump("prev")
+--     end
+-- end, { desc = "snippet or nop" })
+-- vim.keymap.set("i", "<C-l>", function()
+--     if ms.session.get() ~= nil then
+--         ms.session.jump("next")
+--     end
+-- end, { desc = "snippet or nop" })
 
 local miniclue = require('mini.clue')
 miniclue.setup({
@@ -165,15 +235,8 @@ miniclue.setup({
     }
 });
 
-require('orgmode').setup({})
-
 -- Setup mini.files and extra configuration
 require("file_browser")
-
--- require("markdown").setup({})
-
-vim.keymap.set("i", "<Tab>", [[pumvisible() ? "\<C-n>" : "\<Tab>"]], { expr = true })
-vim.keymap.set("i", "<S-Tab>", [[pumvisible() ? "\<C-p>" : "\<S-Tab>"]], { expr = true })
 
 local colorscheme_file = vim.fn.expand("$HOME") .. "/.local/state/darkman/colorscheme"
 
@@ -202,7 +265,7 @@ end))
 apply_colorscheme()
 
 -------------------------------------------------------------------------------
--- region: Configure DAP Debug Adapter Protocol
+-- @region: Configure DAP Debug Adapter Protocol
 --
 local dap, dapui = require("dap"), require("dapui")
 

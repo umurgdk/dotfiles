@@ -233,8 +233,6 @@ local ts = {
     ["@diff.minus"]               = "DiffDelete",
     ["@diff.delta"]               = "DiffChange",
     ["@error"]                    = "DiagnosticError",
-    ["@spell"]                    = "SpellBad",
-    ["@nospell"]                  = "Normal",
 }
 for group, target in pairs(ts) do
     vim.api.nvim_set_hl(0, group, { link = target })
